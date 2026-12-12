@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Henry – animace a papírové pozadí</title>
+  <title>Henry – shrnutí stanoviště</title>
 
   <style>
     * {
@@ -82,106 +82,91 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
+      height: 100vh;
+      height: 100svh;
+      padding: 3vh 24px 7vh;
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
       align-items: center;
-      gap: 32px;
+      justify-items: center;
     }
 
-    /* Rive animace */
-    #rive-container {
-      position: relative;
-      width: auto;
-      height: 95vh;
-      max-height: 950px;
-      max-width: 100%;
-      aspect-ratio: 9 / 16;
-      flex-shrink: 0;
-    }
-
-    #rive-container canvas {
-      position: absolute;
-      inset: 0;
-      display: block;
-      width: 100%;
+    .mapa,
+    .cedule {
+      grid-area: 1 / 1;
       height: 100%;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+      justify-self: center;
     }
 
-    /* Hlavní animace */
-    #rive-main {
+    .mapa img,
+    .cedule img {
+      display: inline-block;
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .mapa {
       z-index: 1;
     }
 
-    /* Text pod animací */
-    .text-content {
-      width: 100%;
-      max-width: 700px;
-      padding: 0 16px 60px;
-      line-height: 1.6;
+    .cedule {
+      z-index: 2;
+      height: 90%;
+      padding-top: 3vh;
     }
 
-    .text-content h1 {
-      margin-top: 0;
+    .cedule img {
+      filter:
+        drop-shadow(2px 6px 3px rgba(221, 181, 60, 0.6))
+        drop-shadow(0 0 7px rgba(141, 110, 11, 0.6));
     }
+
+    .cedule::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        135deg,
+        rgba(220, 198, 122, 0.8) 0%,
+        rgba(245, 237, 205, 0.8) 38%,
+        rgba(213, 194, 131, 0.8) 64%,
+        rgba(211, 172, 65, 0.8) 100%
+      );
+    }
+
+    
 
     @media (max-width: 600px) {
       main {
-        padding: 20px 12px;
-        gap: 24px;
+        padding: 3vh 12px 7vh;
       }
 
-      #rive-container {
-        width: min(100%, 53.4375vh);
-        height: auto;
-        max-height: none;
-        aspect-ratio: 9 / 16;
-      }
 
-      .text-content {
-        padding: 0 16px 40px;
-      }
     }
+
+   
+
   </style>
 </head>
 
 <body>
   <main>
+<div class="mapa">
+    <img src="mapa.svg" alt="Mapa stanoviště">
+</div>
 
-    <!-- Animace Henryho -->
-    <div id="rive-container">
-      <canvas id="rive-main"></canvas>
-    </div>
-
-    <!-- Text -->
-    <section class="text-content">
-      <h1>Papírové pozadí a animace</h1>
-      <p>
-        Toto je test propojení škálovatelného papírového
-        pozadí s animací Rive. Pozadí se přizpůsobuje
-        velikosti stránky, zatímco animace zůstává
-        vycentrovaná a zachovává svůj poměr stran.
-      </p>
-    </section>
-
+<div class="cedule">
+    <img src="henry_cedule.svg" alt="Cedule">
+</div>
+    
   </main>
 
-  <!-- Rive -->
-  <script src="https://unpkg.com/@rive-app/canvas@2"></script>
+  
 
-  <script>
-    // Hlavní animace Henryho
-    const main = new rive.Rive({
-      src: "./henry_6_7.riv",
-      canvas: document.getElementById("rive-main"),
-      autoplay: true,
-      onLoad: () => main.resizeDrawingSurfaceToCanvas()
-    });
-
-    // Přizpůsobení při změně velikosti okna
-    window.addEventListener("resize", () => {
-      main.resizeDrawingSurfaceToCanvas();
-    });
-  </script>
-</body>
 </html>
+
